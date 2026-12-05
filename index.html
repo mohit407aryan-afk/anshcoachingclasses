@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ANSH COACHING CLASSES | Mathematics &amp; Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mid: #08152E;
+    --roy: #142C5C;
+    --deep: #0D1B3A;
+    --ivory: #FAFAF7;
+    --gold: #D8B56D;
+    --soft: #E8F0FF;
+    --wa: #25D366;
+    --wa-dark: #128C7E;
+    --ig-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
+  }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--mid);
+    font: 400 16px/1.7 var(--sans);
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  section { padding: 96px 0; position: relative; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.05; margin: 0; }
+  h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 600; max-width: 18ch; }
+  .dark {
+    background: radial-gradient(900px 500px at 80% 0, var(--roy), transparent 60%), var(--mid);
+    color: var(--ivory);
+  }
+  .tag {
+    color: var(--gold);
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 28px;
+    border-radius: 99px;
+    font-weight: 700;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--sans);
+    font-size: .95rem;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .gold {
+    background: linear-gradient(120deg, #C9A24F, var(--gold) 50%, #F0D69A);
+    color: var(--mid);
+    box-shadow: 0 10px 26px rgba(216, 181, 109, .24);
+  }
+  .gold::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+    transform: skewX(-20deg);
+    animation: shine 4s infinite;
+    will-change: transform;
+  }
+  @keyframes shine {
+    0%, 60% { transform: skewX(-20deg) translateX(0); }
+    100% { transform: skewX(-20deg) translateX(475%); }
+  }
+  .ghost {
+    color: var(--ivory);
+    background: rgba(255, 255, 255, .06);
+  }
+  .ghost:hover {
+    background: rgba(216, 181, 109, .14);
+  }
+  .btn-ig {
+    border-color: rgba(255, 255, 255, .28);
+    background: rgba(255, 255, 255, .06);
+    color: var(--ivory);
+    padding: 0 22px;
+  }
+  .btn-ig:hover {
+    border-color: var(--gold);
+    background: rgba(216, 181, 109, .14);
+  }
+  .ig-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--ig-grad);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    flex: none;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    inset: env(safe-area-inset-top, 0px) 0 auto;
+    z-index: 50;
+    transition: background .4s, box-shadow .4s;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(8, 21, 46, .28);
+  }
+  nav.s {
+    background: rgba(8, 21, 46, .95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    color: var(--ivory);
+    gap: 16px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: .04em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand b { color: var(--gold); }
+  .brand-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex: none;
+    box-shadow: 0 0 0 1px var(--gold), 0 0 18px rgba(216, 181, 109, .35);
+    background: radial-gradient(circle at 30% 30%, #18366e, #08152E);
+  }
+  @media (max-width: 480px) {
+    .brand { font-size: 1rem; gap: 8px; }
+    .brand-emblem { width: 38px; height: 38px; }
+  }
+  .links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .links a:not(.btn):not(.nav-ig) {
+    font-size: .9rem;
+    position: relative;
+    padding: 6px 0;
+  }
+  .links a:not(.btn):not(.nav-ig)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s;
+  }
+  .links a:not(.btn):not(.nav-ig):hover::after { transform: scaleX(1); }
+  .links .btn { min-height: 42px; padding: 0 20px; }
+  .nav-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(216, 181, 109, .45);
+    background: rgba(255, 255, 255, .06);
+    color: var(--soft);
+    font-size: .82rem;
+    font-weight: 600;
+    transition: border-color .25s, background .25s, transform .25s;
+  }
+  .nav-ig:hover {
+    border-color: var(--gold);
+    background: rgba(216, 181, 109, .14);
+    color: var(--ivory);
+    transform: translateY(-1px);
+  }
+  .bg {
+    display: none;
+    background: none;
+    border: 0;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+  .bg i {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--ivory);
+    margin: 6px auto;
+    transition: .3s;
+  }
+  .bg.o i:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .bg.o i:nth-child(2) { opacity: 0; }
+  .bg.o i:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  @media (max-width: 980px) {
+    .bg { display: block; }
+    .links {
+      position: fixed;
+      inset: 72px 0 auto;
+      flex-direction: column;
+      background: rgba(8, 21, 46, .98);
+      padding: 26px 20px 34px;
+      gap: 20px;
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      transition: .45s;
+      pointer-events: none;
+      border-bottom: 1px solid rgba(216, 181, 109, .3);
+    }
+    .links.o {
+      clip-path: inset(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* Hero Section */
+  .hero {
+    min-height: 100svh;
+    padding: 120px 0 70px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(700px 500px at 75% 40%, rgba(216, 181, 109, .18), transparent 60%),
+      radial-gradient(900px 600px at 10% 0, var(--roy), transparent 60%),
+      linear-gradient(160deg, var(--mid), var(--deep));
+  }
+  .hg {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero h1 {
+    font-size: clamp(2.7rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: var(--ivory);
+    letter-spacing: -.01em;
+  }
+  .hero h1 span { display: block; color: var(--gold); }
+  .sup {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--soft);
+    margin: 22px 0 10px;
+    font-style: italic;
+  }
+  .hero p.d { max-width: 52ch; color: rgba(250, 250, 247, .82); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+  .chips span {
+    padding: 6px 16px;
+    border: 1px solid rgba(216, 181, 109, .5);
+    border-radius: 99px;
+    font-size: .82rem;
+    color: var(--soft);
+    background: rgba(255, 255, 255, .05);
+  }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+
+  /* Interactive 3D Hero Stage */
+  .stage {
+    position: relative;
+    aspect-ratio: 1 / 1.05;
+    max-width: 520px;
+    margin-inline: auto;
+    width: 100%;
+    perspective: 900px;
+  }
+  .frame {
+    position: absolute;
+    inset: 8% 10%;
+    border-radius: 200px 200px 28px 28px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 181, 109, .6);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 70px rgba(216, 181, 109, .2);
+    background: linear-gradient(180deg, #16305f, var(--mid));
+    transition: transform .25s ease-out;
+  }
+  .frame svg { width: 100%; height: 100%; display: block; transition: transform 1.2s; }
+  .stage:hover .frame svg { transform: scale(1.06); }
+  .glass {
+    position: absolute;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(216, 181, 109, .55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .4), 0 0 30px rgba(216, 181, 109, .15);
+    color: var(--ivory);
+    will-change: transform;
+    z-index: 3;
+  }
+  .glass b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    letter-spacing: .08em;
+    color: var(--gold);
+  }
+  .glass small { font-size: .78rem; color: var(--soft); }
+  .sh {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .sh::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+    transform: skewX(-20deg);
+    animation: shine 5s infinite;
+    will-change: transform;
+  }
+  .gl {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 55px rgba(216, 181, 109, .5);
+    opacity: 0;
+    pointer-events: none;
+    animation: glowo 4s ease-in-out infinite;
+  }
+  .g2 .gl { animation-delay: -1s; }
+  .g3 .gl { animation-delay: -2s; }
+  .g4 .gl { animation-delay: -3s; }
+  .idle, .idle *, .idle *::before, .idle *::after { animation-play-state: paused !important; }
+  .g1 { top: 6%; left: -2%; animation: fa 5.5s ease-in-out infinite; }
+  .g2 { top: 30%; right: -3%; animation: fb 7s ease-in-out infinite; }
+  .g3 { bottom: 20%; left: -4%; animation: fc 6.5s ease-in-out infinite; }
+  .g4 { bottom: 4%; right: 2%; animation: fd 5s ease-in-out infinite; }
+  @keyframes fa {
+    0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+    33% { transform: translate(18px, -30px) rotate(2deg) scale(1.04); }
+    66% { transform: translate(-10px, -14px) rotate(-1deg); }
+  }
+  @keyframes fb {
+    0%, 100% { transform: translate(0, 0) rotate(2deg); }
+    30% { transform: translate(-22px, -18px) rotate(-2deg); }
+    60% { transform: translate(8px, -34px) rotate(1deg) scale(1.05); }
+  }
+  @keyframes fc {
+    0%, 100% { transform: translate(0, 0) rotate(1deg); }
+    25% { transform: translate(20px, -12px) rotate(-2deg); }
+    50% { transform: translate(4px, -32px) rotate(2deg) scale(1.04); }
+    75% { transform: translate(-14px, -16px); }
+  }
+  @keyframes fd {
+    0%, 100% { transform: translate(0, 0) rotate(-1deg); }
+    40% { transform: translate(-18px, -26px) rotate(2deg) scale(1.05); }
+    70% { transform: translate(12px, -12px) rotate(-2deg); }
+  }
+  @keyframes glowo { 50% { opacity: 1; } }
+  @keyframes fs {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+  }
+  .wc { animation: fs 6s ease-in-out infinite; }
+  .wc:nth-child(2) { animation-delay: -1.5s; }
+  .wc:nth-child(3) { animation-delay: -3s; }
+  .wc:nth-child(4) { animation-delay: -4.5s; }
+  .sc { animation: fs 8s ease-in-out infinite; }
+  .sc:nth-child(2) { animation-delay: -4s; }
+  .info li { animation: fs 7s ease-in-out infinite; }
+  .info li:nth-child(even) { animation-delay: -3.5s; }
+  @keyframes fl {
+    0%, 100% { transform: translate(0, 0) rotate(-1deg); }
+    25% { transform: translate(10px, -22px) rotate(1deg); }
+    50% { transform: translate(-8px, -10px) rotate(-1deg); }
+    75% { transform: translate(12px, -26px) rotate(1.5deg); }
+  }
+  .fm {
+    position: absolute;
+    font-family: var(--serif);
+    color: rgba(216, 181, 109, .5);
+    font-size: 1.3rem;
+    animation: fl 11s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    opacity: .6;
+    animation: fl 9s ease-in-out infinite;
+  }
+  .hero .in { animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+  @media (max-width: 860px) {
+    .hg { grid-template-columns: 1fr; }
+    .stage { max-width: 380px; margin-top: 30px; }
+    .g1 { left: 0; }
+    .g3 { left: 0; }
+    .g2 { right: 0; }
+    .glass { padding: 10px 14px; }
+  }
+
+  /* About Section */
+  .ag {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .photo {
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    position: relative;
+    background: linear-gradient(160deg, var(--roy), var(--mid));
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: var(--soft);
+    padding: 30px;
+    box-shadow: 0 30px 60px rgba(8, 21, 46, .25);
+    border: 1px solid var(--gold);
+  }
+  .photo::before {
+    content: "";
+    position: absolute;
+    inset: -14px 14px 14px -14px;
+    border: 1px solid var(--gold);
+    border-radius: 24px;
+    z-index: -1;
+  }
+  .photo svg { width: 90px; opacity: .78; margin-bottom: 12px; }
+  .ag p { max-width: 56ch; color: #33425f; }
+  .quote {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    margin-top: 26px;
+    color: var(--roy);
+  }
+  @media (max-width: 860px) {
+    .ag { grid-template-columns: 1fr; }
+    .photo { max-width: 340px; }
+  }
+
+  /* Subjects Section */
+  .sec { background: var(--soft); }
+  .sg { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; }
+  .sc {
+    border-radius: 28px;
+    padding: 36px;
+    color: var(--ivory);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(150deg, var(--roy), var(--mid));
+    border: 1px solid transparent;
+    transition: transform .4s, box-shadow .4s, border-color .4s;
+    transform-style: preserve-3d;
+  }
+  .sc:hover {
+    border-color: var(--gold);
+    box-shadow: 0 30px 70px rgba(8, 21, 46, .35), 0 0 50px rgba(216, 181, 109, .25);
+  }
+  .sc svg {
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 260px;
+    opacity: .4;
+    transition: transform 1s;
+  }
+  .sc:hover svg { transform: scale(1.15) rotate(6deg); }
+  .sc h3 { font-size: 2.3rem; color: var(--gold); position: relative; }
+  .sc p { position: relative; color: var(--soft); max-width: 36ch; }
+  .sc ul { list-style: none; padding: 0; margin: 20px 0 0; position: relative; }
+  .sc li {
+    padding: 8px 0 8px 26px;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+  }
+  .sc li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 17px;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  @media (max-width: 860px) { .sg { grid-template-columns: 1fr; } }
+
+  /* All Boards Banner */
+  .bd { text-align: center; }
+  .bd h2 { margin-inline: auto; }
+  .bd p { color: rgba(250, 250, 247, .82); max-width: 50ch; margin: 18px auto; }
+  .ab {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    padding: 10px 44px;
+    border: 1px solid var(--gold);
+    border-radius: 99px;
+    color: var(--gold);
+    margin-top: 14px;
+    background: rgba(216, 181, 109, .08);
+    box-shadow: 0 0 60px rgba(216, 181, 109, .25);
+    position: relative;
+  }
+  .ab::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 90px rgba(216, 181, 109, .45);
+    opacity: 0;
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse { 50% { opacity: 1; } }
+
+  /* Why Choose ANSH */
+  .wg {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 44px;
+  }
+  .wc {
+    padding: 30px 24px;
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid #e3e8f4;
+    box-shadow: 0 14px 34px rgba(8, 21, 46, .07);
+    transition: .4s;
+  }
+  .wc:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 24px 50px rgba(8, 21, 46, .14), 0 0 30px rgba(216, 181, 109, .25);
+  }
+  .wc svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.6;
+    background: var(--mid);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 16px;
+  }
+  .wc h3 { font-size: 1.4rem; }
+  .wc p { margin: 8px 0 0; color: #46557a; font-size: .95rem; }
+  @media (max-width: 960px) { .wg { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .wg { grid-template-columns: 1fr; } }
+
+  /* Approach Timeline */
+  .jg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+    position: relative;
+  }
+  .jl {
+    position: absolute;
+    top: 36px;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    background: rgba(216, 181, 109, .25);
+  }
+  .jl i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    transition: width 2.2s ease;
+  }
+  .on .jl i { width: 100%; }
+  .js { text-align: center; position: relative; }
+  .ji {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    background: var(--mid);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 30px rgba(216, 181, 109, .3);
+  }
+  .ji svg { width: 30px; stroke: var(--gold); fill: none; stroke-width: 1.6; }
+  .js h3 { font-size: 1.8rem; color: var(--gold); }
+  .js p { color: var(--soft); max-width: 30ch; margin: 6px auto 0; }
+  @media (max-width: 700px) {
+    .jg { grid-template-columns: 1fr; gap: 40px; }
+    .jl { display: none; }
+  }
+
+  /* Motivational Section */
+  .mo {
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(600px 300px at 50% 0, rgba(216, 181, 109, .3), transparent 70%), var(--deep);
+    color: var(--ivory);
+  }
+  .mo h2 { margin-inline: auto; font-size: clamp(2.2rem, 6vw, 4.4rem); max-width: 16ch; }
+  .mo p {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--soft);
+    font-style: italic;
+    margin-top: 20px;
+  }
+
+  /* Contact Section */
+  .cg { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; margin-top: 10px; }
+  .info { list-style: none; padding: 0; margin: 26px 0 0; }
+  .info li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .info span:first-child { width: 135px; color: var(--gold); font-size: .85rem; }
+  form#f {
+    padding: 32px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03));
+    border: 1px solid rgba(216, 181, 109, .4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  label { display: grid; gap: 6px; font-size: .85rem; color: var(--soft); }
+  .full { grid-column: 1 / -1; }
+  input, select, textarea {
+    font: inherit;
+    color: var(--ivory);
+    background: rgba(8, 21, 46, .68);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-height: 46px;
+    width: 100%;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  select option { color: #000; }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(216, 181, 109, .25);
+    outline: 0;
+  }
+  .err { border-color: #ff8f8f !important; }
+  .em { color: #ffb3b3; font-size: .78rem; min-height: 1em; }
+  #ok {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(37, 211, 102, .14);
+    border: 1px solid var(--wa);
+    color: var(--ivory);
+    display: none;
+    font-size: .9rem;
+  }
+  #ok a { color: var(--gold); text-decoration: underline; font-weight: 700; }
+  @media (max-width: 860px) {
+    .cg { grid-template-columns: 1fr; }
+    form#f { grid-template-columns: 1fr; padding: 22px; }
+  }
+
+  /* Footer */
+  footer {
+    background: var(--mid);
+    color: var(--soft);
+    padding: 56px 0 96px;
+    border-top: 1px solid rgba(216, 181, 109, .4);
+  }
+  .fg { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  footer .brand { color: var(--ivory); font-size: 1.5rem; }
+  footer nav { position: static; background: none; box-shadow: none; backdrop-filter: none; }
+  .fl { display: flex; gap: 20px; flex-wrap: wrap; }
+  .fl a:hover { color: var(--gold); }
+  .cp { margin-top: 34px; font-size: .82rem; opacity: .75; }
+
+  /* Reveal Animation */
+  .rv {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .9s, transform .9s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .rv.v { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    .rv { opacity: 1; transform: none; }
+    .jl i { width: 100%; }
+  }
+
+  /* =========================================================
+     BOTTOM-RIGHT LAUNCHER & CENTERED POP-UP MODAL WINDOW
+     ========================================================= */
+  .wa-widget {
+    position: fixed;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    right: 22px;
+    z-index: 85;
+    display: flex;
+    align-items: center;
+    font-family: var(--sans);
+  }
+  @media (max-width: 480px) {
+    .wa-widget {
+      right: 14px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  /* Trigger Pill Button */
+  .wa-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 18px 10px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--mid) 0%, var(--roy) 100%);
+    color: var(--ivory);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 14px 36px rgba(8, 21, 46, .52), 0 0 24px rgba(37, 211, 102, .28);
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+    min-height: 54px;
+  }
+  .wa-trigger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 42px rgba(8, 21, 46, .62), 0 0 30px rgba(37, 211, 102, .45);
+  }
+  .wa-icon-badge {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--wa);
+    display: grid;
+    place-items: center;
+    flex: none;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, .45);
+  }
+  .wa-icon-badge::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--wa);
+    opacity: 0;
+    animation: waPulse 2.4s cubic-bezier(.2, .6, .3, 1) infinite;
+  }
+  @keyframes waPulse {
+    0% { transform: scale(.92); opacity: .85; }
+    75% { transform: scale(1.38); opacity: 0; }
+    100% { transform: scale(1.38); opacity: 0; }
+  }
+  .wa-trigger-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.2;
+  }
+  .wa-trigger-text strong {
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--ivory);
+    letter-spacing: .01em;
+  }
+  .wa-trigger-text span {
+    font-size: .72rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  @media (max-width: 420px) {
+    .wa-trigger { padding: 9px 14px 9px 10px; gap: 9px; }
+    .wa-trigger-text strong { font-size: .82rem; }
+  }
+
+  /* Centered Pop-Up Modal Window */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(4, 11, 26, .78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .28s ease, visibility .28s ease;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .wa-modal {
+    width: min(500px, 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(165deg, var(--roy) 0%, var(--mid) 100%);
+    border: 1px solid rgba(216, 181, 109, .7);
+    box-shadow: 0 32px 80px rgba(2, 7, 18, .82), 0 0 48px rgba(216, 181, 109, .22);
+    color: var(--ivory);
+    transform: translateY(18px) scale(.96);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+    margin: auto;
+  }
+  .modal-backdrop.open .wa-modal {
+    transform: translateY(0) scale(1);
+  }
+  .wa-panel-head {
+    padding: 18px 22px;
+    background: linear-gradient(120deg, #0b241d, #113a2e 55%, var(--mid));
+    border-bottom: 1px solid rgba(216, 181, 109, .35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .wa-head-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .wa-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--wa);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border: 1.5px solid var(--gold);
+  }
+  .wa-head-info h3 {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  .wa-head-info p {
+    margin: 3px 0 0;
+    font-size: .78rem;
+    color: var(--soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .wa-online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--wa);
+    box-shadow: 0 0 8px var(--wa);
+    display: inline-block;
+  }
+  .wa-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .24);
+    background: rgba(255, 255, 255, .08);
+    color: var(--ivory);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .wa-close:hover {
+    background: rgba(216, 181, 109, .22);
+    border-color: var(--gold);
+    transform: rotate(90deg);
+  }
+  .wa-body {
+    padding: 20px 22px 22px;
+  }
+  .wa-greeting {
+    background: rgba(255, 255, 255, .07);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 0 12px 12px 0;
+    font-size: .84rem;
+    color: var(--soft);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .wa-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 460px) {
+    .wa-form { grid-template-columns: 1fr; }
+    .wa-body { padding: 16px; }
+  }
+  .wa-form label {
+    font-size: .8rem;
+    gap: 5px;
+  }
+  .wa-form input,
+  .wa-form select,
+  .wa-form textarea {
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: .88rem;
+    border-radius: 11px;
+    background: rgba(8, 21, 46, .78);
+  }
+  .wa-form textarea {
+    min-height: 62px;
+    resize: vertical;
+  }
+  .wa-form .em {
+    font-size: .72rem;
+    min-height: .9em;
+  }
+  .wa-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .wa-submit {
+    min-height: 46px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    background: linear-gradient(135deg, #25D366, #1ebe5d);
+    color: #051b0e;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: .92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(37, 211, 102, .32);
+    transition: transform .2s, filter .2s;
+  }
+  .wa-submit:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+  .ig-dm-btn {
+    min-height: 44px;
+    border-radius: 99px;
+    border: 1px solid rgba(216, 181, 109, .55);
+    background: rgba(255, 255, 255, .07);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: .86rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform .2s, background .2s, border-color .2s;
+  }
+  .ig-dm-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(216, 181, 109, .15);
+    border-color: var(--gold);
+  }
+  .wa-status {
+    grid-column: 1 / -1;
+    display: none;
+    font-size: .82rem;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: rgba(37, 211, 102, .15);
+    border: 1px solid var(--wa);
+    color: var(--ivory);
+    line-height: 1.5;
+  }
+  .wa-status a {
+    color: var(--gold);
+    text-decoration: underline;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav id="nav">
+  <div class="wrap nb">
+    <a href="#home" class="brand" aria-label="ANSH COACHING CLASSES Home">
+      <svg class="brand-emblem" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="none" stroke="#D8B56D" stroke-width="1.6"/>
+        <ellipse cx="32" cy="32" rx="20" ry="7.5" fill="none" stroke="#E8F0FF" stroke-opacity="0.35" stroke-width="0.9" transform="rotate(-28 32 32)"/>
+        <ellipse cx="32" cy="32" rx="20" ry="7.5" fill="none" stroke="#E8F0FF" stroke-opacity="0.35" stroke-width="0.9" transform="rotate(28 32 32)"/>
+        <path d="M32 14 L20 46 H25.2 L27.8 38.5 H36.2 L38.8 46 H44 L32 14 Z M29.3 34 L32 25.5 L34.7 34 H29.3 Z" fill="#D8B56D"/>
+        <circle cx="49" cy="21" r="2.2" fill="#D8B56D"/>
+      </svg>
+      <span>ANSH <b>COACHING</b> CLASSES</span>
+    </a>
+    <button class="bg" id="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="links" id="lk">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#approach">Our Approach</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.instagram.com/ansh.coachingclasses/" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Follow ANSH COACHING CLASSES on Instagram">
+        <span class="ig-dot" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </span>
+        <span>@ansh.coachingclasses</span>
+      </a>
+      <button type="button" class="btn gold" data-open-enquiry>Enquire Now</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero" id="home">
+  <div class="wrap hg">
+    <div>
+      <h1 class="in">BUILD KNOWLEDGE.<span>SHAPE YOUR FUTURE.</span></h1>
+      <p class="sup in" style="animation-delay:.2s">Strong Concepts. Confident Learning. Brighter Futures.</p>
+      <p class="d in" style="animation-delay:.35s">Discover a better way to learn Mathematics and Science with concept-focused academic guidance at ANSH COACHING CLASSES.</p>
+      <div class="chips in" style="animation-delay:.5s">
+        <span>Mathematics</span>
+        <span>Science</span>
+        <span>All Boards</span>
+        <span>Guided by Mohit Sir</span>
+      </div>
+      <div class="cta in" style="animation-delay:.65s">
+        <button type="button" class="btn gold" data-open-enquiry>Quick Admission Enquiry</button>
+        <a class="btn ghost" href="#subjects">Explore Classes</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/ansh.coachingclasses/" target="_blank" rel="noopener noreferrer">
+          <span class="ig-dot" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          Instagram DM
+        </a>
+      </div>
+    </div>
+
+    <div class="stage in" style="animation-delay:.4s" id="stage">
+      <div class="frame">
+        <svg viewBox="0 0 400 420" aria-hidden="true">
+          <defs>
+            <radialGradient id="lg" cx=".7" cy=".15" r=".8">
+              <stop offset="0" stop-color="#D8B56D" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#D8B56D" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FAFAF7"/>
+              <stop offset="1" stop-color="#E8F0FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="420" fill="url(#lg)"/>
+          <g stroke="#D8B56D" stroke-opacity=".25" fill="none">
+            <circle cx="200" cy="130" r="70"/>
+            <circle cx="200" cy="130" r="110"/>
+            <path d="M90 130h220M200 20v220"/>
+          </g>
+          <rect x="0" y="300" width="400" height="120" fill="#0D1B3A"/>
+          <rect x="0" y="300" width="400" height="3" fill="#D8B56D" opacity=".6"/>
+          <g transform="rotate(-6 150 300)">
+            <rect x="40" y="250" width="150" height="52" rx="4" fill="#142C5C" stroke="#D8B56D" stroke-opacity=".6"/>
+            <rect x="48" y="238" width="150" height="14" rx="3" fill="#1d3a75"/>
+            <rect x="52" y="226" width="140" height="12" rx="3" fill="#D8B56D" opacity=".8"/>
+          </g>
+          <g transform="rotate(4 280 300)">
+            <path d="M190 300 L200 205 L290 195 L300 300Z" fill="url(#pg)"/>
+            <path d="M300 300 L290 195 L360 205 L370 300Z" fill="#dfe8fb"/>
+            <g font-family="Georgia,serif" font-size="13" fill="#142C5C">
+              <text x="212" y="232">a² + b² = c²</text>
+              <text x="214" y="256" font-size="11">x = (−b ± √D) / 2a</text>
+              <text x="306" y="240" font-size="11">H₂O</text>
+              <text x="308" y="262" font-size="11">F = ma</text>
+            </g>
+            <g stroke="#142C5C" fill="none" stroke-width="1.2">
+              <path d="M214 280 L238 266 L252 282Z"/>
+              <circle cx="330" cy="283" r="9"/>
+            </g>
+          </g>
+          <g transform="translate(300 96)">
+            <circle r="10" fill="#D8B56D"/>
+            <g stroke="#D8B56D" fill="none">
+              <ellipse rx="46" ry="16"/>
+              <ellipse rx="46" ry="16" transform="rotate(60)"/>
+              <ellipse rx="46" ry="16" transform="rotate(120)"/>
+            </g>
+          </g>
+          <g transform="translate(92 110)" fill="#E8F0FF">
+            <circle r="8"/>
+            <circle cx="34" cy="-18" r="6"/>
+            <circle cx="34" cy="18" r="6"/>
+            <path d="M0 0L34-18M0 0L34 18" stroke="#E8F0FF" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <span class="fm" style="top:2%;right:14%">π</span>
+      <span class="fm" style="top:48%;left:-6%;animation-delay:-3s">∑</span>
+      <span class="fm" style="bottom:12%;right:-4%;animation-delay:-5s">√x</span>
+      <span class="dot" style="top:20%;right:6%"></span>
+      <span class="dot" style="bottom:30%;left:6%;animation-delay:-4s"></span>
+      <span class="dot" style="top:60%;right:0;animation-delay:-6s"></span>
+
+      <div class="glass g1" data-z="1"><b>MATHEMATICS</b><small>Concepts &amp; Problem Solving</small></div>
+      <div class="glass g2" data-z="2"><b>SCIENCE</b><small>Explore &amp; Understand</small></div>
+      <div class="glass g3" data-z="1.5"><b>ALL BOARDS</b><small>Academic Learning</small></div>
+      <div class="glass g4" data-z="2.5"><b>MOHIT SIR</b><small>Mentor Guidance</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- About Section -->
+<section id="about">
+  <div class="wrap ag">
+    <div class="photo rv">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D8B56D" stroke-width="1.2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+        </svg>
+        <p style="margin:0;font-size:.95rem;color:var(--gold);font-weight:700">Mohit Sir</p>
+        <p style="margin:4px 0 0;font-size:.84rem;opacity:.85">Lead Educator &amp; Academic Mentor</p>
+      </div>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <span class="tag">About the institute</span>
+      <h2>More than learning. Building strong foundations.</h2>
+      <p style="margin-top:22px">ANSH COACHING CLASSES is dedicated to helping students understand Mathematics and Science through clear explanations, concept-based learning and consistent practice.</p>
+      <p>Learning here emphasizes concept clarity, step-by-step explanations, regular practice and building students’ confidence.</p>
+      <div class="quote">Mohit Sir — guiding students towards stronger concepts, better understanding and academic confidence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Subjects Section -->
+<section class="sec" id="subjects">
+  <div class="wrap">
+    <span class="tag" style="color:var(--roy)">Subjects</span>
+    <h2 class="rv">Two subjects. One clear focus.</h2>
+    <div class="sg">
+      <article class="sc rv">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#D8B56D" stroke-width="1.2">
+          <circle cx="100" cy="100" r="80"/>
+          <circle cx="100" cy="100" r="50"/>
+          <path d="M20 100h160M100 20v160M43 43l114 114M157 43L43 157"/>
+          <path d="M30 150Q100 20 170 150" stroke="#E8F0FF"/>
+        </svg>
+        <h3>MATHEMATICS</h3>
+        <p>Build logical thinking, understand mathematical concepts and develop confidence in solving problems.</p>
+        <ul>
+          <li>Concept-Based Learning</li>
+          <li>Step-by-Step Problem Solving</li>
+          <li>Logical Understanding</li>
+          <li>Regular Practice</li>
+        </ul>
+      </article>
+
+      <article class="sc rv" style="--d:.15s">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#D8B56D" stroke-width="1.4">
+          <g fill="#D8B56D">
+            <circle cx="100" cy="100" r="12"/>
+            <circle cx="40" cy="60" r="8"/>
+            <circle cx="160" cy="60" r="8"/>
+            <circle cx="40" cy="140" r="8"/>
+            <circle cx="160" cy="140" r="8"/>
+            <circle cx="100" cy="30" r="8"/>
+          </g>
+          <path d="M100 100L40 60M100 100L160 60M100 100L40 140M100 100L160 140M100 100L100 30"/>
+          <path d="M80 170h40l-8-30v-20h-24v20z" stroke="#E8F0FF"/>
+        </svg>
+        <h3>SCIENCE</h3>
+        <p>Explore scientific concepts through clear explanations, relatable examples and deeper understanding.</p>
+        <ul>
+          <li>Concept Clarity</li>
+          <li>Scientific Understanding</li>
+          <li>Practical Examples</li>
+          <li>Learning Through Explanation</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- All Boards Section -->
+<section class="dark bd">
+  <div class="wrap">
+    <h2 class="rv">One place for stronger academic foundations.</h2>
+    <p class="rv">Mathematics and Science coaching for students across all boards.</p>
+    <div class="ab rv">All Boards</div>
+  </div>
+</section>
+
+<!-- Why Choose ANSH -->
+<section>
+  <div class="wrap">
+    <span class="tag" style="color:var(--roy)">Why choose ANSH</span>
+    <h2 class="rv">Learning that stays clear.</h2>
+    <div class="wg">
+      <div class="wc rv">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        <h3>Concept Clarity</h3>
+        <p>Understand topics with better explanations.</p>
+      </div>
+      <div class="wc rv" style="--d:.1s">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        <h3>Focused Learning</h3>
+        <p>Dedicated focus on Mathematics and Science.</p>
+      </div>
+      <div class="wc rv" style="--d:.2s">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>
+        <h3>Supportive Guidance</h3>
+        <p>Encouraging and student-friendly learning.</p>
+      </div>
+      <div class="wc rv" style="--d:.3s">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>
+        <h3>Consistent Practice</h3>
+        <p>Strengthen understanding through regular practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Approach -->
+<section class="dark" id="approach">
+  <div class="wrap">
+    <span class="tag">Our approach</span>
+    <h2 class="rv">Understand. Practice. Improve.</h2>
+    <div class="jg rv" id="jg">
+      <div class="jl"><i></i></div>
+      <div class="js">
+        <div class="ji"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+        <h3>Understand</h3>
+        <p>Learn each concept through clear, step-by-step explanation.</p>
+      </div>
+      <div class="js">
+        <div class="ji"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></div>
+        <h3>Practice</h3>
+        <p>Apply what you learned with regular, guided practice.</p>
+      </div>
+      <div class="js">
+        <div class="ji"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+        <h3>Improve</h3>
+        <p>Grow in confidence as your understanding gets stronger.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Motivational Banner -->
+<section class="mo">
+  <div class="wrap">
+    <span class="fm" style="top:20%;left:8%">∫</span>
+    <span class="fm" style="bottom:18%;right:10%;animation-delay:-4s">E=mc²</span>
+    <span class="fm" style="top:30%;right:18%;animation-delay:-2s">π</span>
+    <h2 class="rv">Your future is built one concept at a time.</h2>
+    <p class="rv">Stay curious. Learn with confidence. Keep moving forward.</p>
+  </div>
+</section>
+
+<!-- Contact & Admission Enquiry Section -->
+<section class="dark" id="contact">
+  <div class="wrap">
+    <span class="tag">Contact &amp; Admissions</span>
+    <h2 class="rv">Let’s start your learning journey.</h2>
+    <div class="cg">
+      <ul class="info rv">
+        <li><span>Institute</span><span>ANSH COACHING CLASSES</span></li>
+        <li><span>Mentor</span><span>Mohit Sir</span></li>
+        <li><span>Subjects</span><span>Mathematics and Science</span></li>
+        <li><span>Board Coverage</span><span>All Boards</span></li>
+        <li><span>Address</span><span>Mirzapur, Kalyanpur, Kanpur</span></li>
+        <li><span>Phone / WhatsApp</span><a href="tel:+919368610431" style="color:var(--gold);font-weight:700" aria-label="Call Mohit Sir at 93686 10431">Mohit Sir: +91 93686 10431</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/ansh.coachingclasses/" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:7px">
+          <span class="ig-dot" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          @ansh.coachingclasses
+        </a></li>
+      </ul>
+
+      <form id="f" class="rv" novalidate style="--d:.15s">
+        <label>Student Name
+          <input name="s" required autocomplete="name" placeholder="Enter student name">
+          <span class="em"></span>
+        </label>
+        <label>Parent / Guardian Name
+          <input name="p" required placeholder="Enter parent name">
+          <span class="em"></span>
+        </label>
+        <label>Class
+          <input name="c" required placeholder="e.g. Class 9 / 10">
+          <span class="em"></span>
+        </label>
+        <label>Subject
+          <select name="u" required>
+            <option value="">Select</option>
+            <option>Mathematics</option>
+            <option>Science</option>
+            <option>Both (Mathematics &amp; Science)</option>
+          </select>
+          <span class="em"></span>
+        </label>
+        <label class="full">Phone Number
+          <input name="n" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+91 98XXX XXXXX">
+          <span class="em"></span>
+        </label>
+        <label class="full">Message
+          <textarea name="m" rows="3" placeholder="Board (CBSE / ICSE / UP Board), preferred batch time, or any query..."></textarea>
+        </label>
+        <button class="btn gold full" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+          Send Admission Enquiry via WhatsApp
+        </button>
+        <a href="https://www.instagram.com/ansh.coachingclasses/" target="_blank" rel="noopener noreferrer" class="btn btn-ig full">
+          <span class="ig-dot" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          Message on Instagram (@ansh.coachingclasses)
+        </a>
+        <p id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="brand">
+          <svg class="brand-emblem" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#D8B56D" stroke-width="1.6"/>
+            <ellipse cx="32" cy="32" rx="20" ry="7.5" fill="none" stroke="#E8F0FF" stroke-opacity="0.35" stroke-width="0.9" transform="rotate(-28 32 32)"/>
+            <ellipse cx="32" cy="32" rx="20" ry="7.5" fill="none" stroke="#E8F0FF" stroke-opacity="0.35" stroke-width="0.9" transform="rotate(28 32 32)"/>
+            <path d="M32 14 L20 46 H25.2 L27.8 38.5 H36.2 L38.8 46 H44 L32 14 Z M29.3 34 L32 25.5 L34.7 34 H29.3 Z" fill="#D8B56D"/>
+          </svg>
+          <span>ANSH COACHING CLASSES</span>
+        </div>
+        <p style="margin:6px 0">Guided by Mohit Sir</p>
+        <p style="margin:0;color:var(--gold)">Mathematics | Science | All Boards</p>
+      </div>
+      <nav class="fl" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/ansh.coachingclasses/" target="_blank" rel="noopener noreferrer">Instagram (@ansh.coachingclasses)</a>
+      </nav>
+    </div>
+    <p class="cp">Mirzapur, Kalyanpur, Kanpur | Mohit Sir: <a href="tel:+919368610431" style="color:var(--gold)">+91 93686 10431</a> | Instagram: <a href="https://www.instagram.com/ansh.coachingclasses/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">@ansh.coachingclasses</a> | &copy; ANSH COACHING CLASSES</p>
+  </div>
+</footer>
+
+<!-- Floating Bottom-Right Quick Admission Enquiry Launcher -->
+<div class="wa-widget" id="waWidget">
+  <button type="button" class="wa-trigger" id="waTrigger" aria-expanded="false" aria-controls="waModalBackdrop" aria-label="Open Quick Admission Enquiry Pop-up">
+    <span class="wa-icon-badge" aria-hidden="true">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+    </span>
+    <span class="wa-trigger-text">
+      <strong>Quick Admission Enquiry</strong>
+      <span>WhatsApp &amp; Instagram</span>
+    </span>
+  </button>
+</div>
+
+<!-- Centered Pop-Up Modal Window for Quick Admission Enquiry -->
+<div class="modal-backdrop" id="waModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="waPanelTitle">
+  <div class="wa-modal" id="waModalCard">
+    <div class="wa-panel-head">
+      <div class="wa-head-info">
+        <div class="wa-avatar" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="waPanelTitle">Quick Admission Enquiry</h3>
+          <p><span class="wa-online-dot"></span> Mohit Sir &bull; WhatsApp &amp; @ansh.coachingclasses</p>
+        </div>
+      </div>
+      <button type="button" class="wa-close" id="waClose" aria-label="Close Quick Admission Enquiry">&times;</button>
+    </div>
+
+    <div class="wa-body">
+      <div class="wa-greeting">
+        Fill in the student details below to send an admission enquiry directly to <strong>Mohit Sir (+91 93686 10431)</strong> on WhatsApp, or copy &amp; DM on Instagram <strong>@ansh.coachingclasses</strong>.
+      </div>
+
+      <form class="wa-form" id="waQuickForm" novalidate>
+        <label>Student Name *
+          <input type="text" name="studentName" required placeholder="e.g. Aarav Sharma" autocomplete="name">
+          <span class="em"></span>
+        </label>
+
+        <label>Parent / Guardian Name
+          <input type="text" name="parentName" placeholder="e.g. Rajesh Sharma">
+          <span class="em"></span>
+        </label>
+
+        <label>Class *
+          <select name="studentClass" required>
+            <option value="">Select Class</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+          </select>
+          <span class="em"></span>
+        </label>
+
+        <label>Board *
+          <select name="board" required>
+            <option value="">Select Board</option>
+            <option value="CBSE">CBSE</option>
+            <option value="ICSE">ICSE</option>
+            <option value="UP Board">UP Board</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="em"></span>
+        </label>
+
+        <label>Subject *
+          <select name="subject" required>
+            <option value="">Select Subject</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Both (Mathematics & Science)">Both (Maths &amp; Science)</option>
+          </select>
+          <span class="em"></span>
+        </label>
+
+        <label>Phone Number *
+          <input type="tel" name="phone" required inputmode="tel" placeholder="+91 98XXX XXXXX" autocomplete="tel">
+          <span class="em"></span>
+        </label>
+
+        <label class="full">Query / Preferred Batch Timing (Optional)
+          <textarea name="query" rows="2" placeholder="Ask about batch timings, fees, or demo class..."></textarea>
+        </label>
+
+        <div class="wa-actions">
+          <button type="submit" class="wa-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            Send on WhatsApp
+          </button>
+
+          <button type="button" class="ig-dm-btn" id="igDmBtn">
+            <span class="ig-dot" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </span>
+            Copy Details &amp; DM on Instagram (@ansh.coachingclasses)
+          </button>
+        </div>
+
+        <div class="wa-status" id="waQuickStatus" role="status"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const WHATSAPP_NUMBER = '919368610431';
+  const INSTAGRAM_URL = 'https://www.instagram.com/ansh.coachingclasses/';
+
+  /* 1. Sticky Navigation & Mobile Menu */
+  const nav = $('#nav'), bg = $('#bg'), lk = $('#lk');
+  let sc = false;
+  window.addEventListener('scroll', () => {
+    const v = window.scrollY > 40;
+    if (v !== sc) {
+      sc = v;
+      nav.classList.toggle('s', v);
+    }
+  }, { passive: true });
+
+  bg.onclick = () => {
+    const o = lk.classList.toggle('o');
+    bg.classList.toggle('o', o);
+    bg.setAttribute('aria-expanded', String(o));
+  };
+  lk.querySelectorAll('a, button').forEach(a => a.onclick = () => {
+    lk.classList.remove('o');
+    bg.classList.remove('o');
+    bg.setAttribute('aria-expanded', 'false');
+  });
+
+  /* 2. Reveal on Scroll */
+  const io = new IntersectionObserver(e => e.forEach(x => {
+    if (x.isIntersecting) {
+      x.target.classList.add('v', 'on');
+      io.unobserve(x.target);
+    }
+  }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* 3. Interactive 3D Hero Stage & Glass Shimmer */
+  const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const st = $('#stage');
+  if (!rm && matchMedia('(pointer:fine)').matches && st) {
+    let raf = 0, px = 0, py = 0;
+    const gls = [...st.querySelectorAll('.glass')];
+    const fr = st.querySelector('.frame');
+    st.addEventListener('pointermove', e => {
+      const r = st.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width - .5;
+      py = (e.clientY - r.top) / r.height - .5;
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          fr.style.transform = `rotateY(${px * 8}deg) rotateX(${-py * 8}deg)`;
+          gls.forEach(g => {
+            g.style.translate = `${px * -22 * g.dataset.z}px ${py * -16 * g.dataset.z}px`;
+          });
+        });
+      }
+    }, { passive: true });
+    st.addEventListener('pointerleave', () => {
+      fr.style.transform = '';
+      gls.forEach(g => { g.style.translate = ''; });
+    });
+    document.querySelectorAll('.sc').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
+  }
+  document.querySelectorAll('.glass').forEach(g => {
+    g.insertAdjacentHTML('afterbegin', '<span class="sh"></span><span class="gl"></span>');
+  });
+  const ob = new IntersectionObserver(e => e.forEach(x => {
+    x.target.classList.toggle('idle', !x.isIntersecting);
+  }), { rootMargin: '80px' });
+  document.querySelectorAll('header.hero, section').forEach(s => ob.observe(s));
+
+  /* Helper to Build & Launch WhatsApp URL */
+  function openWhatsAppEnquiry(lines) {
+    const text = encodeURIComponent(lines.join('\n'));
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return url;
+  }
+
+  /* 4. Main Contact Section Admission Form -> WhatsApp */
+  const f = $('#f');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    f.querySelectorAll('[required]').forEach(i => {
+      const m = i.parentElement.querySelector('.em');
+      let msg = '';
+      const v = i.value.trim();
+      if (!v) msg = 'This field is required.';
+      else if (i.name === 'n' && !/^[+\d][\d\s-]{6,14}$/.test(v)) msg = 'Enter a valid phone number.';
+      i.classList.toggle('err', !!msg);
+      m.textContent = msg;
+      if (msg) ok = false;
+    });
+
+    const o = $('#ok');
+    if (ok) {
+      const lines = [
+        '*NEW ADMISSION ENQUIRY — ANSH COACHING CLASSES*',
+        '----------------------------------------',
+        `*Student Name:* ${f.elements.s.value.trim()}`,
+        `*Parent / Guardian:* ${f.elements.p.value.trim()}`,
+        `*Class:* ${f.elements.c.value.trim()}`,
+        `*Subject:* ${f.elements.u.value.trim()}`,
+        `*Phone Number:* ${f.elements.n.value.trim()}`,
+        f.elements.m.value.trim() ? `*Message:* ${f.elements.m.value.trim()}` : ''
+      ].filter(Boolean);
+
+      const waUrl = openWhatsAppEnquiry(lines);
+      o.style.display = 'block';
+      o.innerHTML = `Opening WhatsApp to send your enquiry to <strong>Mohit Sir (+91 93686 10431)</strong>. <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Click here if WhatsApp did not open automatically</a>.`;
+    } else {
+      o.style.display = 'none';
+      f.querySelector('.err').focus();
+    }
+  });
+
+  /* 5. Centered Pop-Up Modal Window for Quick Admission Enquiry */
+  const waModalBackdrop = $('#waModalBackdrop');
+  const waTrigger = $('#waTrigger');
+  const waClose = $('#waClose');
+  const waQuickForm = $('#waQuickForm');
+  const waQuickStatus = $('#waQuickStatus');
+  const igDmBtn = $('#igDmBtn');
+  let lastFocusedEl = null;
+
+  function setModalOpen(open) {
+    waModalBackdrop.classList.toggle('open', open);
+    waTrigger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      lastFocusedEl = document.activeElement;
+      const firstInput = waQuickForm.querySelector('input, select');
+      if (firstInput) setTimeout(() => firstInput.focus(), 100);
+    } else if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+  }
+
+  waTrigger.addEventListener('click', () => setModalOpen(true));
+  document.querySelectorAll('[data-open-enquiry]').forEach(btn => {
+    btn.addEventListener('click', () => setModalOpen(true));
+  });
+
+  waClose.addEventListener('click', () => setModalOpen(false));
+
+  waModalBackdrop.addEventListener('click', e => {
+    if (e.target === waModalBackdrop) setModalOpen(false);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && waModalBackdrop.classList.contains('open')) {
+      setModalOpen(false);
+    }
+  });
+
+  function validateQuickForm() {
+    let valid = true;
+    waQuickForm.querySelectorAll('[required]').forEach(field => {
+      const errSpan = field.parentElement.querySelector('.em');
+      const val = field.value.trim();
+      let msg = '';
+      if (!val) {
+        msg = 'Required';
+      } else if (field.name === 'phone' && !/^[+\d][\d\s-]{6,14}$/.test(val)) {
+        msg = 'Enter valid phone';
+      }
+      field.classList.toggle('err', !!msg);
+      if (errSpan) errSpan.textContent = msg;
+      if (msg) valid = false;
+    });
+
+    if (!valid) {
+      waQuickStatus.style.display = 'none';
+      const firstErr = waQuickForm.querySelector('.err');
+      if (firstErr) firstErr.focus();
+    }
+    return valid;
+  }
+
+  function buildQuickEnquiryLines() {
+    const studentName = waQuickForm.elements.studentName.value.trim();
+    const parentName = waQuickForm.elements.parentName.value.trim();
+    const studentClass = waQuickForm.elements.studentClass.value.trim();
+    const board = waQuickForm.elements.board.value.trim();
+    const subject = waQuickForm.elements.subject.value.trim();
+    const phoneVal = waQuickForm.elements.phone.value.trim();
+    const query = waQuickForm.elements.query.value.trim();
+
+    return [
+      '*QUICK ADMISSION ENQUIRY — ANSH COACHING CLASSES*',
+      '----------------------------------------',
+      `*Student Name:* ${studentName}`,
+      parentName ? `*Parent / Guardian:* ${parentName}` : '',
+      `*Class:* ${studentClass}`,
+      `*Board:* ${board}`,
+      `*Subject:* ${subject}`,
+      `*Contact Phone:* ${phoneVal}`,
+      query ? `*Note / Query:* ${query}` : ''
+    ].filter(Boolean);
+  }
+
+  waQuickForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validateQuickForm()) return;
+
+    const lines = buildQuickEnquiryLines();
+    const waUrl = openWhatsAppEnquiry(lines);
+
+    waQuickStatus.style.display = 'block';
+    waQuickStatus.innerHTML = `Redirecting to Mohit Sir's WhatsApp... <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>`;
+  });
+
+  igDmBtn.addEventListener('click', () => {
+    const studentName = waQuickForm.elements.studentName.value.trim();
+    const lines = studentName ? buildQuickEnquiryLines() : [
+      'Hi Mohit Sir, I am interested in admission at ANSH COACHING CLASSES for Mathematics / Science.'
+    ];
+    const plainText = lines.map(l => l.replace(/\*/g, '')).join('\n');
+
+    /* Copy enquiry text to clipboard using textarea + execCommand for full iframe compatibility */
+    const temp = document.createElement('textarea');
+    temp.value = plainText;
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(temp);
+
+    window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
+    waQuickStatus.style.display = 'block';
+    waQuickStatus.innerHTML = `Enquiry details copied! Paste &amp; send in Instagram DM to <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">@ansh.coachingclasses</a>.`;
+  });
+})();
+</script>
+</body>
+</html>
